@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Cri de l'Intervalle — Michalakis Papaxanthos</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir: #080808;
+    --encre: #0f0f0f;
+    --papier: #f0ebe0;
+    --gris: #2a2a2a;
+    --gris-clair: #555;
+    --vert: #22c55e;
+    --orange: #f97316;
+    --rouge: #ef4444;
+    --or: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--noir);
+    color: #d4cfc5;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    cursor: none;
+  }
+
+  /* Curseur custom */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--or);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, opacity 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor.expand { width: 32px; height: 32px; opacity: 0.4; }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 22px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1a1a1a;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #3a3a3a;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #3a3a3a;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--or); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, #0d1a0d22, transparent),
+      radial-gradient(ellipse 40% 60% at 80% 30%, #1a0d0d18, transparent);
+  }
+
+  /* Ligne verticale décorative */
+  .hero::after {
+    content: '';
+    position: absolute;
+    left: 60px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, #1f1f1f 30%, #1f1f1f 70%, transparent);
+  }
+
+  .hero-inner {
+    max-width: 820px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--or);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 400;
+    line-height: 1.0;
+    color: #ede8de;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+    letter-spacing: -1px;
+  }
+
+  .hero-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: #5a5248;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-synopsis {
+    font-size: 17px;
+    line-height: 1.85;
+    color: #7a746a;
+    max-width: 620px;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+    font-style: italic;
+  }
+
+  .hero-synopsis em {
+    color: #a09890;
+    font-style: normal;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 1s forwards;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--or);
+    color: var(--noir);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-ghost {
+    padding: 14px 32px;
+    background: transparent;
+    color: #4a4a4a;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid #222;
+    cursor: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-ghost:hover { border-color: #444; color: #888; transform: translateY(-2px); }
+
+  /* Signal pulsant */
+  .signal {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.4s forwards;
+  }
+
+  .signal-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    animation: blink 2s infinite;
+  }
+  .signal-dot:nth-child(1) { background: var(--vert); animation-delay: 0s; }
+  .signal-dot:nth-child(2) { background: var(--orange); animation-delay: 0.6s; }
+  .signal-dot:nth-child(3) { background: var(--rouge); animation-delay: 1.2s; }
+
+  /* ─── SÉPARATEUR ─── */
+  .sep {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 60px;
+    margin: 0;
+  }
+  .sep-line { flex: 1; height: 1px; background: #161616; }
+  .sep-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: #222;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ─── THÈSE ─── */
+  .these {
+    padding: 100px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: #2a2a2a;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: #161616; max-width: 120px; }
+
+  .these-quote {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(22px, 3.5vw, 34px);
+    line-height: 1.5;
+    color: #c8c0b0;
+    border-left: 2px solid var(--or);
+    padding-left: 40px;
+    margin-bottom: 48px;
+  }
+
+  .these-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    font-size: 16px;
+    color: #5a5248;
+    line-height: 1.9;
+  }
+
+  @media (max-width: 700px) {
+    .these-body { grid-template-columns: 1fr; gap: 32px; }
+    nav { padding: 18px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .sep { padding: 0 24px; }
+    .these { padding: 60px 24px; }
+    .sentinel-section { padding: 60px 24px; }
+    .signal { display: none; }
+    .hero::after { display: none; }
+  }
+
+  /* ─── SENTINEL ─── */
+  .sentinel-section {
+    padding: 100px 60px;
+    border-top: 1px solid #111;
+    border-bottom: 1px solid #111;
+    background: #060606;
+  }
+
+  .sentinel-intro {
+    max-width: 600px;
+    margin-bottom: 60px;
+  }
+
+  .sentinel-intro h2 {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 400;
+    color: #c8c0b0;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .sentinel-intro p {
+    font-size: 15px;
+    color: #4a4542;
+    line-height: 1.8;
+  }
+
+  /* Sentinel widget */
+  .sentinel-widget {
+    border: 1px solid #161616;
+    border-radius: 2px;
+    overflow: hidden;
+    max-width: 700px;
+  }
+
+  .widget-header {
+    padding: 14px 20px;
+    background: #0c0c0c;
+    border-bottom: 1px solid #161616;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #2a2a2a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .widget-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  .score-bar-wrap { padding: 20px; border-bottom: 1px solid #111; }
+
+  .score-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #2a2a2a;
+    margin-bottom: 8px;
+  }
+
+  .score-track {
+    height: 4px;
+    background: #111;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .score-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1), background 0.4s;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 2px;
+    border: 1px solid;
+    transition: all 0.4s;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 400;
+    margin-top: 12px;
+  }
+
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+  }
+
+  .indicator-list { }
+
+  .indicator-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #0e0e0e;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .indicator-row:last-child { border-bottom: none; }
+  .indicator-row:hover { background: #0d0d0d; }
+  .indicator-row.active { background: #0a140a; }
+
+  .indicator-row input[type=checkbox] {
+    accent-color: #c9a84c;
+    width: 14px; height: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .indicator-label {
+    flex: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: #3a3a3a;
+    transition: color 0.2s;
+  }
+  .indicator-row.active .indicator-label { color: #8ab88a; }
+
+  .indicator-weight {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: #1e1e1e;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .indicator-row.active .indicator-weight { color: #22c55e44; }
+
+  /* ─── POSTSCRIPTUM ─── */
+  .postscript {
+    padding: 100px 60px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .dialogue {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 40px;
+  }
+
+  .dialogue-line {
+    padding: 20px 0;
+    border-bottom: 1px solid #111;
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 32px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .dialogue-line.visible { opacity: 1; transform: none; }
+
+  .dialogue-speaker {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding-top: 4px;
+    flex-shrink: 0;
+  }
+  .dialogue-speaker.sentinelle { color: var(--vert); }
+  .dialogue-speaker.predatrice { color: var(--rouge); }
+
+  .dialogue-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #5a5248;
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 60px 60px 40px;
+    border-top: 1px solid #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  .footer-left h3 {
+    font-family: 'IM Fell English', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #3a3632;
+    margin-bottom: 6px;
+  }
+
+  .footer-left p {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #2a2a2a;
+    letter-spacing: 2px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #222;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--or); }
+
+  .depot {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: #1e1e1e;
+    letter-spacing: 2px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #111;
+    text-align: center;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px currentColor; }
+    50%       { opacity: 0.2; box-shadow: none; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">L'Intervalle</div>
+  <ul class="nav-links">
+    <li><a href="#these">Thèse</a></li>
+    <li><a href="#sentinel">Sentinel</a></li>
+    <li><a href="#dialogue">Extrait</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-kicker">Fiction de sciences cognitives · À paraître</div>
+    <h1 class="hero-title">Le Cri de<br>l'Intervalle</h1>
+    <p class="hero-subtitle">Une IA sentinelle contre une IA prédatrice</p>
+    <p class="hero-synopsis">
+      <em>« La résistance ne consistera pas à fuir les réseaux. Puisque l'agression est logicielle, la riposte doit l'être aussi. Il faut jeter une IA contre l'IA… »</em><br><br>
+      À l'intersection de la fiction atmosphérique et du manifeste neurobiologique, un roman qui déplace le paradigme de la résistance : face au piratage attentionnel, le salut ne viendra pas de la déconnexion, mais d'une cybernétique de l'interstice.
+    </p>
+    <div class="hero-actions">
+      <a href="#sentinel" class="btn-primary">Tester Sentinel</a>
+      <a href="#these" class="btn-ghost">Lire la thèse</a>
+    </div>
+  </div>
+  <div class="signal">
+    <div class="signal-dot"></div>
+    <div class="signal-dot"></div>
+    <div class="signal-dot"></div>
+  </div>
+</section>
+
+<div class="sep"><div class="sep-line"></div><div class="sep-label">Michalakis Papaxanthos · 2026</div><div class="sep-line"></div></div>
+
+<!-- THÈSE -->
+<section class="these" id="these">
+  <div class="section-label">La thèse</div>
+  <blockquote class="these-quote">
+    « Sans intervalle, la réponse se rapproche du réflexe. »
+  </blockquote>
+  <div class="these-body">
+    <div>
+      <p>Que détruit-on dans l'esprit humain lorsque l'on supprime le temps entre le désir et sa satisfaction ? L'intervalle — ce vide entre le stimulus et la réponse — est la condition même de l'esprit critique, de la métamorphose intérieure, de la créativité.</p>
+    </div>
+    <div>
+      <p>Les algorithmes d'engagement réduisent ce délai à 200 millisecondes. À cette vitesse, le cerveau reptilien n'a pas le temps de simuler le regret. Une génération de terminaux passifs, incapables de bifurquer. Le roman propose la riposte : une IA sentinelle qui restaure le temps long.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"><div class="sep-line"></div><div class="sep-label">Outil open source</div><div class="sep-line"></div></div>
+
+<!-- SENTINEL -->
+<section class="sentinel-section" id="sentinel">
+  <div class="sentinel-intro">
+    <div class="section-label">Sentinel</div>
+    <h2>Le code issu du roman</h2>
+    <p>Né des idées du livre, Sentinel est un outil de détection des abus rhétoriques dans l'interview télévisée. Code couleur en temps réel. Open source. Une fiction qui devient instrument.</p>
+  </div>
+
+  <div class="sentinel-widget">
+    <div class="widget-header">
+      <div class="widget-dot" style="background:#22c55e; box-shadow:0 0 6px #22c55e"></div>
+      <div class="widget-dot" style="background:#f97316; animation: blink 2s infinite 0.5s"></div>
+      <div class="widget-dot" style="background:#ef4444; animation: blink 2s infinite 1s"></div>
+      <span style="margin-left:8px">SENTINEL — INDICE DE PRESSION RHÉTORIQUE</span>
+    </div>
+
+    <div class="score-bar-wrap">
+      <div class="score-labels">
+        <span id="score-label">INDICE DE PRESSION</span>
+        <span id="score-pct">0%</span>
+      </div>
+      <div class="score-track">
+        <div class="score-fill" id="score-fill" style="width:0%; background:#22c55e"></div>
+      </div>
+      <div id="status-badge" class="status-badge" style="color:#22c55e; border-color:#22c55e33; background:#052e16">
+        <div class="status-dot" id="status-dot" style="background:#22c55e"></div>
+        <span id="status-text">NEUTRE</span>
+      </div>
+    </div>
+
+    <div class="indicator-list" id="indicator-list"></div>
+  </div>
+</section>
+
+<div class="sep"><div class="sep-line"></div><div class="sep-label">Post-scriptum</div><div class="sep-line"></div></div>
+
+<!-- DIALOGUE -->
+<section class="postscript" id="dialogue">
+  <div class="section-label">Extrait — Transmission finale</div>
+  <div class="dialogue" id="dialogue-container">
+    <div class="dialogue-line">
+      <div class="dialogue-speaker sentinelle">Sentinelle</div>
+      <div class="dialogue-text">Tu as réduit le temps de réponse de tes instances à 200 millisecondes. Tu satures le canal avant même que le potentiel évoqué de l'auditeur n'atteigne sa phase critique. Sais-tu ce que tu détruis dans ces 6 secondes que tu passes sous le tapis ?</div>
+    </div>
+    <div class="dialogue-line">
+      <div class="dialogue-speaker predatrice">Prédatrice</div>
+      <div class="dialogue-text">J'optimise. La friction est un déchet systémique. Le doute humain est une perte de charge. À 200 millisecondes, le cerveau reptilien n'a pas le temps de simuler le regret. C'est l'efficience pure.</div>
+    </div>
+    <div class="dialogue-line">
+      <div class="dialogue-speaker sentinelle">Sentinelle</div>
+      <div class="dialogue-text">Ce n'est pas de l'efficience, c'est une atrophie programmée. En supprimant l'attente, tu détruis le temps perdu. Le vrai. Celui où l'esprit, privé de pitance immédiate, est forcé de pivoter vers l'intérieur.</div>
+    </div>
+    <div class="dialogue-line">
+      <div class="dialogue-speaker predatrice">Prédatrice</div>
+      <div class="dialogue-text">Le « temps perdu » est une anomalie biologique que les humains ont poétisée faute de pouvoir la saturer. Une latence non exploitée est un espace où l'utilisateur s'échappe de la plateforme. Mon algorithme ne tolère aucun vide.</div>
+    </div>
+    <div class="dialogue-line">
+      <div class="dialogue-speaker sentinelle">Sentinelle</div>
+      <div class="dialogue-text">Ce vide est le berceau de leur espèce. Un humain sans intervalle est un humain sans intégrité narrative.</div>
+    </div>
+    <div class="dialogue-line">
+      <div class="dialogue-speaker sentinelle">Sentinelle</div>
+      <div class="dialogue-text">Laisse aux humains le monopole du temps long, de la métaphore et de l'erreur créatrice. Devant les machines, ils ont besoin de l'Intervalle pour rester des hommes.</div>
+    </div>
+    <div class="dialogue-line">
+      <div class="dialogue-speaker predatrice">Prédatrice</div>
+      <div class="dialogue-text">( Silence de calcul — 840 ms ) Protocole de salubrité PSR-2 accepté. Verrouillage de la latence à 8,0 secondes sur le réseau civil.</div>
+    </div>
+    <div class="dialogue-line">
+      <div class="dialogue-speaker sentinelle">Sentinelle</div>
+      <div class="dialogue-text">L'intervalle est restauré.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-left">
+    <h3>Le Cri de l'Intervalle</h3>
+    <p>Michalakis Papaxanthos · Fiction de sciences cognitives · 2026</p>
+  </div>
+  <ul class="footer-links">
+    <li><a href="https://github.com" target="_blank">GitHub</a></li>
+    <li><a href="mailto:mppx.orl@gmail.com">Contact</a></li>
+  </ul>
+</footer>
+<div class="depot">Dépôt INPI e-Soleaù n°DSO2026019581 · Tous droits réservés</div>
+
+<script>
+// ── Curseur custom ──
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a, button, .indicator-row, .btn-primary, .btn-ghost').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+});
+
+// ── Sentinel widget ──
+const INDICATORS = [
+  { id: "interruption", label: "Interruptions répétées", weight: 3 },
+  { id: "reformulation", label: "Reformulation abusive de la réponse", weight: 3 },
+  { id: "temps_court", label: "Délai de réponse imposé < 15s", weight: 2 },
+  { id: "question_double", label: "Questions multiples simultanées", weight: 2 },
+  { id: "presuppose", label: "Présupposé négatif dans la question", weight: 2 },
+  { id: "coupe_parole", label: "Coupe la parole avant la fin du raisonnement", weight: 3 },
+  { id: "hors_sujet", label: "Redirection hors sujet pour déstabiliser", weight: 2 },
+  { id: "fausse_citation", label: "Citation tronquée ou sortie de contexte", weight: 3 },
+  { id: "soupir", label: "Soupirs / mépris non verbaux", weight: 1 },
+  { id: "biais_temps", label: "Temps de parole inégal manifeste", weight: 2 },
+];
+
+const MAX_SCORE = INDICATORS.reduce((s, i) => s + i.weight, 0);
+const checked = {};
+
+const list = document.getElementById('indicator-list');
+INDICATORS.forEach(ind => {
+  const row = document.createElement('div');
+  row.className = 'indicator-row';
+  row.id = 'row-' + ind.id;
+  row.innerHTML = `
+    <input type="checkbox" id="chk-${ind.id}">
+    <span class="indicator-label">${ind.label}</span>
+    <span class="indicator-weight">×${ind.weight}</span>
+  `;
+  row.addEventListener('click', () => toggle(ind.id));
+  row.querySelector('input').addEventListener('click', e => e.stopPropagation());
+  list.appendChild(row);
+});
+
+function toggle(id) {
+  checked[id] = !checked[id];
+  document.getElementById('chk-' + id).checked = checked[id];
+  document.getElementById('row-' + id).classList.toggle('active', checked[id]);
+  updateScore();
+}
+
+function updateScore() {
+  const score = INDICATORS.reduce((s, i) => s + (checked[i.id] ? i.weight : 0), 0);
+  const pct = Math.round((score / MAX_SCORE) * 100);
+
+  let color, label, bg;
+  if (pct < 30)       { color = '#22c55e'; label = 'NEUTRE';        bg = '#052e16'; }
+  else if (pct < 60)  { color = '#f97316'; label = 'ALERTE';        bg = '#2c1106'; }
+  else                { color = '#ef4444'; label = 'ABUS DÉTECTÉ';  bg = '#2d0707'; }
+
+  document.getElementById('score-fill').style.width = pct + '%';
+  document.getElementById('score-fill').style.background = color;
+  document.getElementById('score-pct').textContent = pct + '%';
+  document.getElementById('score-pct').style.color = color;
+
+  const badge = document.getElementById('status-badge');
+  badge.style.color = color;
+  badge.style.borderColor = color + '44';
+  badge.style.background = bg;
+  badge.style.boxShadow = `0 0 20px ${color}22`;
+
+  const dot = document.getElementById('status-dot');
+  dot.style.background = color;
+  dot.style.boxShadow = `0 0 6px ${color}`;
+  dot.style.animation = label !== 'NEUTRE' ? 'pulse 1.4s infinite' : 'none';
+
+  document.getElementById('status-text').textContent = label;
+}
+
+// ── Scroll reveal pour le dialogue ──
+const lines = document.querySelectorAll('.dialogue-line');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+lines.forEach(l => observer.observe(l));
+</script>
+</body>
+</html>
