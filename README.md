@@ -1,151 +1,91 @@
-# Sentinel — Détecteur de pression rhétorique dans l'interview
+# Sentinel — Protocoles de résistance cognitive
 
-> *« Sans intervalle, la réponse se rapproche du réflexe. »*  
-> — Le Cri de l'Intervalle, Michalakis Papaxanthos (2026)
+**Dépôt officiel du diptyque romanesque de Dr Michalakis Papaxanthos**
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![Open Source](https://img.shields.io/badge/Open-Source-green.svg)]()
-[![Langue](https://img.shields.io/badge/Langue-Français-red.svg)]()
-
----
-
-## Qu'est-ce que Sentinel ?
-
-Sentinel est un outil open source de **détection des abus rhétoriques dans l'interview journalistique**. Il attribue un code couleur en temps réel à la conduite d'un journaliste lors d'un entretien télévisé ou radiophonique :
-
-| Couleur | Signal | Signification |
-|---------|--------|---------------|
-| 🟢 Vert | NEUTRE | Conduite loyale, échange équilibré |
-| 🟠 Orange | ALERTE | Pression rhétorique notable |
-| 🔴 Rouge | ABUS DÉTECTÉ | Déséquilibre manifeste, abus de position |
-
-L'outil est né du roman de sciences cognitives **Le Cri de l'Intervalle** — une fiction qui explore la destruction du temps de latence cognitif par les algorithmes d'attention, et propose une riposte : une IA sentinelle opposée à une IA prédatrice.
+> *« La résistance ne consistera pas à fuir les réseaux.  
+> Puisque l'agression est logicielle, la riposte doit l'être aussi.  
+> Il faut jeter une IA contre l'IA… »*
 
 ---
 
-## Pourquoi ce projet ?
+## Le projet
 
-Les outils existants mesurent **le temps de parole** (Pluralisme.fr, Arcom). Personne ne mesure encore **la qualité rhétorique de l'échange** — les techniques de déstabilisation qui empêchent une idée de s'exprimer pleinement :
+Ce dépôt contient le code source open source des **quatre modules sentinelles** nés des deux romans du diptyque. Chaque module est un dispositif logiciel réel, construit à partir d'une certitude neurobiologique fondamentale :
 
-- Interruptions répétées avant la fin du raisonnement
-- Reformulation abusive de la réponse
-- Délai de réponse imposé trop court (< 15 secondes)
-- Questions multiples simultanées
-- Présupposés négatifs intégrés dans la question
-- Citations tronquées ou sorties de contexte
-- Temps de parole inégal manifeste
+> **L'humain ne se structure que par le traitement de ses erreurs de prédiction.  
+> En supprimant la friction, le doute et le temps mort, l'optimisation algorithmique détruit le signal d'apprentissage cognitif.**
 
-Sentinel mesure ces indicateurs, les pondère, et produit un signal lisible — par les spectateurs, les interviewés, les chercheurs, et les régulateurs.
+Les quatre modules partagent une philosophie commune — mesurer et restaurer l'**intervalle préfrontal** — et un signal colorimétrique unifié : **VERT / ORANGE / ROUGE**.
 
 ---
 
-## Fonctionnement
+## Le diptyque
 
-### Mode manuel (checklist)
-L'observateur coche les indicateurs détectés en temps réel. Le score se calcule automatiquement et le code couleur s'affiche.
+### Tome 1 — Le Cri de l'Intervalle
+**Fiction de sciences cognitives · À paraître**  
+Page de présentation : [lecrideLintervalle](https://mpapaxanthos.github.io/sentinel/lecrideLintervalle%5B1%5D.html)
 
-### Mode IA (analyse de transcript)
-Collez un extrait de transcript ou une description de l'échange. L'IA identifie les techniques rhétoriques, rend un verdict et propose un conseil à l'interviewé.
+À l'intersection de la fiction atmosphérique et du manifeste neurobiologique, un roman qui déplace le paradigme de la résistance. À travers le parcours de Jean-Michel, chercheur en sciences cognitives muré dans le silence, et de Christiane, modélisatrice qui a consacré sa carrière à compresser les latences des flux réseau, le récit déploie les fondements d'une **cybernétique de l'interstice**.
 
----
-
-## Structure du dépôt
-
-```
-sentinel/
-├── sentinel-journaliste.jsx   # Composant React — outil interactif complet
-├── index.html                 # Page de présentation du projet
-├── README.md                  # Ce fichier
-└── LICENSE                    # AGPL v3
-```
+**Module issu du Tome 1 :**
+- `psr_core_monitor.py` — PSRCoreMonitorEngine (Prefrontal Shield Regulator)
 
 ---
 
-## Installation & utilisation
+### Tome 2 — La Veille des Anges · La riposte des sentinelles
+**Fiction de sciences cognitives · Suite directe · À paraître**  
+Page de présentation : [laveiledesanges](https://mpapaxanthos.github.io/sentinel/laveiledesanges.html)
 
-### En ligne
-La version live est accessible sur : **[lecrideLintervalle.fr](https://lecrideLintervalle.fr)** *(à venir)*
+Là où le premier volet posait les fondements d'une cybernétique de l'interstice face à la vitesse algorithmique pure, La Veille des Anges explore une agression plus intime et somatique : l'ingénierie du **Bliss Point**. À travers Agathe Mercier, étudiante en psychologie marquée dans sa chair par les dérives de l'influence numérique, et l'équipe de Jussieu, le récit démonte la falsification sémantique et nutritionnelle qui court-circuite nos signaux biologiques de satiété et de jugement libre.
 
-### En local (React)
-```bash
-# Cloner le dépôt
-git clone https://github.com/votre-compte/sentinel.git
-cd sentinel
-
-# Installer les dépendances
-npm install react react-dom
-
-# Lancer
-npm start
-```
-
-### Intégration simple (HTML)
-Le fichier `index.html` est autonome — aucune dépendance. Ouvrez-le directement dans un navigateur.
+**Modules issus du Tome 2 :**
+- `sentinel_influence.py` — SentinelInfluenceEngine (Information Integrity Protocol)
+- `psr_sondage.py` — PSRPollCorrectionEngine (Democratic Variance Normalizer)
+- `ipc_engine.py` — CognitivePalatabilityEngine (Cognitive Palatability Index)
 
 ---
 
-## Feuille de route
+## Architecture des quatre modules
 
-- [ ] **v1.0** — Checklist manuelle + analyse IA *(disponible)*
-- [ ] **v1.1** — Transcription audio en temps réel (Whisper)
-- [ ] **v1.2** — Détection automatique des interruptions par analyse audio
-- [ ] **v1.3** — Tableau de bord historique par émission / chaîne / journaliste
-- [ ] **v2.0** — Corrélation avec données de sondage (API instituts)
-- [ ] **v2.1** — Extension navigateur pour replay TV
-
----
-
-## Contribuer
-
-Sentinel est un bien commun. Toutes les contributions sont bienvenues :
-
-- **Chercheurs** — enrichir la méthodologie de scoring, publier des validations
-- **Développeurs** — implémenter la transcription audio, l'extension navigateur
-- **Journalistes** — tester l'outil sur des émissions réelles, remonter des cas
-- **Juristes** — cadrage AGPL, saisine Arcom, droit européen des médias (EMFA)
-
-Pour contribuer : fork → branche → pull request.  
-Pour discuter : ouvrez une Issue.
+| Module | Tome | Cible | Mécanisme détecté | Signal |
+|--------|------|-------|-------------------|--------|
+| `psr_core_monitor.py` | 1 | Débat politique / médias | Interruption agressive / évasion sémantique | VERT / ORANGE / ROUGE |
+| `sentinel_influence.py` | 2 | Plateformes marchandes | Urgence artificielle / vulnérabilité nocturne | VERT / ORANGE / ROUGE |
+| `psr_sondage.py` | 2 | Intentions de vote | Saturation médiatique / vote réflexe | Correction numérique |
+| `ipc_engine.py` | 2 | Alimentation ultra-transformée | Bliss Point / oblitération de la satiété | VERT / ORANGE / ROUGE |
 
 ---
 
-## Gouvernance
+## Propriété intellectuelle
 
-Pour garantir l'indépendance politique de l'outil, toute modification de la **méthodologie de scoring** (ajout/suppression d'indicateurs, modification des pondérations) doit faire l'objet d'une discussion publique en Issue et d'un consensus entre contributeurs actifs.
+### Enveloppe e-Soleaù
+- **Le Cri de l'Intervalle** — Enveloppe e-Soleaù INPI **n°DSO2026019581** — déposée le 28/05/2026
 
-Aucun parti politique, groupe médiatique ou annonceur ne peut sponsoriser le projet.
+### Marques déposées à l'INPI
 
----
+| Marque | N° INPI | Date de dépôt | Classes |
+|--------|---------|---------------|---------|
+| label de qualité cognitive (LQC) | 5261611 | 25/05/2026 | — |
+| protocole PSR | 5261968 | 26/05/2026 | — |
+| score de décence attentionnelle | 5261972 | 26/05/2026 | — |
+| Sentinel-Influence | 5268176 | 13/06/2026 | 42 + 44 |
+| Indice de palatalité cognitive | 5268178 | 13/06/2026 | 41 + 42 |
 
-## Contexte scientifique
+### Licence
 
-L'outil s'appuie sur les travaux suivants :
-
-- Friston, K. (2010). *The free-energy principle: a unified brain theory.* Nature Reviews Neuroscience.
-- Clark, A. (2013). *Whatever next? Predictive brains, situated agents.* Behavioral and Brain Sciences.
-- Schultz, W. et al. (1997). *A neural substrate of prediction and reward.* Science.
-- Crary, J. (2013). *24/7: Late capitalism and the ends of sleep.* Verso Books.
-- Twenge, J. M. et al. (2019). *Media use and delay of gratification in adolescents.* Journal of Cognitive Development.
-
----
-
-## Licence
-
-Ce projet est distribué sous licence **GNU Affero General Public License v3.0**.
-
-Cela signifie que toute utilisation, modification ou déploiement — y compris dans un service en ligne — oblige à publier le code source modifié sous la même licence. L'outil ne peut pas être approprié, fermé ou commercialisé sans restitution à la communauté.
-
-Voir le fichier [LICENSE](./LICENSE) pour le texte complet.
+Le code source Python de ce dépôt est publié sous **licence MIT**.  
+Les frameworks conceptuels, métriques et terminologies sont protégés par les marques INPI listées ci-dessus.  
+La coexistence entre code open source et propriété industrielle est intentionnelle et constitutive du projet.
 
 ---
 
 ## Auteur
 
-**Michalakis Papaxanthos**  
-Auteur du roman *Le Cri de l'Intervalle — Une IA sentinelle contre une IA prédatrice*  
-Dépôt INPI e-Soleaù : n°DSO2026019581  
-Contact : mppx.orl@gmail.com
+**Dr Michalakis Papaxanthos**  
+Chirurgien ORL · Neurosciences · Pharmacologie  
+Bordeaux, France  
+[mppx.orl@gmail.com](mailto:mppx.orl@gmail.com)
 
 ---
 
-*Sentinel est la démonstration concrète que la fiction peut devenir outil. Le roman pose le diagnostic ; le code propose la riposte.*
+*Sentinel — Restaurer à l'esprit humain ses précieuses secondes de liberté.*

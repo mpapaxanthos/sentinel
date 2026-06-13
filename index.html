@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentinel — Dr Michalakis Papaxanthos</title>
+<style>
+  :root {
+    --noir:   #0a0a0a;
+    --blanc:  #f5f4f0;
+    --or:     #c8a84b;
+    --gris:   #6b6b6b;
+    --gris-f: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--noir);
+    color: var(--blanc);
+    font-family: 'Georgia', serif;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    padding: 1.2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .nav-titre {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--or);
+    text-transform: uppercase;
+  }
+  nav a {
+    color: var(--gris);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    margin-left: 1.8rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--or); }
+
+  /* HERO */
+  .hero {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 7rem 2rem 5rem;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.26em;
+    color: var(--or);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-sub {
+    color: var(--gris);
+    font-size: 1.05rem;
+    max-width: 580px;
+    margin: 0 auto 3.5rem;
+    font-style: italic;
+  }
+
+  .citation-centrale {
+    max-width: 620px;
+    margin: 0 auto 4rem;
+    border-left: 2px solid var(--or);
+    padding-left: 1.5rem;
+    text-align: left;
+    color: #bbb;
+    font-style: italic;
+    font-size: 1.02rem;
+  }
+
+  /* DIPTYQUE */
+  .diptyque {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+  @media (max-width: 680px) { .diptyque { grid-template-columns: 1fr; } }
+
+  .tome-carte {
+    border: 1px solid #222;
+    background: var(--gris-f);
+    padding: 2.5rem 2rem;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.25s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .tome-carte:hover { border-color: var(--or); }
+
+  .tome-num {
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    color: var(--or);
+    text-transform: uppercase;
+  }
+  .tome-titre {
+    font-size: 1.7rem;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--blanc);
+  }
+  .tome-s-titre {
+    font-size: 0.88rem;
+    color: var(--or);
+    font-style: italic;
+  }
+  .tome-desc {
+    font-size: 0.9rem;
+    color: #999;
+    line-height: 1.65;
+    flex: 1;
+  }
+  .tome-modules {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+  .module-tag {
+    font-size: 0.72rem;
+    font-family: 'Courier New', monospace;
+    color: #666;
+    letter-spacing: 0.04em;
+  }
+  .module-tag::before { content: '▸ '; color: var(--or); }
+
+  .tome-lien {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--or);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200,168,75,0.3);
+    padding-bottom: 0.1rem;
+    transition: border-color 0.2s;
+  }
+  .tome-lien:hover { border-color: var(--or); }
+
+  /* SEPARATEUR */
+  .sep {
+    width: 40px; height: 1px;
+    background: var(--or);
+    margin: 0 auto 5rem;
+    opacity: 0.4;
+  }
+
+  /* PHILOSOPHIE */
+  .philosophie {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+    text-align: center;
+  }
+  .phil-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.26em;
+    color: var(--or);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .philosophie h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+  .philosophie p {
+    color: #aaa;
+    font-size: 0.98rem;
+    margin-bottom: 1.2rem;
+  }
+
+  /* INPI BANDE */
+  .inpi-bande {
+    background: var(--gris-f);
+    border-top: 1px solid #1f1f1f;
+    border-bottom: 1px solid #1f1f1f;
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .inpi-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    color: var(--or);
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+  }
+  .inpi-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .inpi-pill {
+    border: 1px solid #2e2e2e;
+    padding: 0.35rem 0.9rem;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    color: #888;
+    font-family: 'Courier New', monospace;
+  }
+  .inpi-pill span { color: var(--or); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid #111;
+    color: #444;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+  }
+  footer a { color: var(--or); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer p + p { margin-top: 0.4rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-titre">Projet Sentinel</span>
+  <div>
+    <a href="lecrideLintervalle%5B1%5D.html">Tome I</a>
+    <a href="laveiledesanges.html">Tome II</a>
+    <a href="https://github.com/mpapaxanthos/sentinel">GitHub</a>
+    <a href="mailto:mppx.orl@gmail.com">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="eyebrow">Dr Michalakis Papaxanthos · Diptyque romanesque · 2026</p>
+  <h1>Restaurer l'intervalle<br>par le code</h1>
+  <p class="hero-sub">
+    Deux romans. Quatre modules sentinelles. Un seul combat : restituer à l'esprit humain ses précieuses secondes de liberté.
+  </p>
+  <blockquote class="citation-centrale">
+    « La résistance ne consistera pas à fuir les réseaux. Puisque l'agression est logicielle, la riposte doit l'être aussi. Il faut jeter une IA contre l'IA… »
+  </blockquote>
+</div>
+
+<!-- DIPTYQUE -->
+<div class="diptyque">
+
+  <a class="tome-carte" href="lecrideLintervalle%5B1%5D.html">
+    <p class="tome-num">Tome I · Le Cri de l'Intervalle</p>
+    <h2 class="tome-titre">Le Cri de<br>l'Intervalle</h2>
+    <p class="tome-s-titre">Une IA sentinelle contre une IA prédatrice</p>
+    <p class="tome-desc">
+      Jean-Michel, chercheur en sciences cognitives, s'est muré dans le silence. Christiane retourne ses propres algorithmes de compression contre eux-mêmes. Un seul module. Un seul front : le débat politique et médiatique.
+    </p>
+    <div class="tome-modules">
+      <span class="module-tag">psr_core_monitor.py — PSRCoreMonitorEngine</span>
+    </div>
+    <span class="tome-lien">Lire la thèse →</span>
+  </a>
+
+  <a class="tome-carte" href="laveiledesanges.html">
+    <p class="tome-num">Tome II · La Veille des Anges</p>
+    <h2 class="tome-titre">La Veille<br>des Anges</h2>
+    <p class="tome-s-titre">La riposte des sentinelles</p>
+    <p class="tome-desc">
+      Agathe Mercier porte sur la joue la cicatrice de l'influence marchande. Elle apporte à Jussieu 104 dossiers. L'équipe déploie trois nouvelles sentinelles sur trois nouveaux fronts.
+    </p>
+    <div class="tome-modules">
+      <span class="module-tag">sentinel_influence.py — Information Integrity</span>
+      <span class="module-tag">psr_sondage.py — Democratic Variance</span>
+      <span class="module-tag">ipc_engine.py — Cognitive Palatability</span>
+    </div>
+    <span class="tome-lien">Lire la thèse →</span>
+  </a>
+
+</div>
+
+<div class="sep"></div>
+
+<!-- PHILOSOPHIE -->
+<div class="philosophie">
+  <p class="phil-label">La philosophie commune</p>
+  <h2>L'intervalle est la condition de l'esprit critique</h2>
+  <p>
+    Les quatre modules partagent une certitude neurobiologique fondamentale : l'humain ne se structure que par le traitement de ses erreurs de prédiction. En supprimant la friction, le doute et le temps mort, l'optimisation algorithmique détruit le signal d'apprentissage cognitif.
+  </p>
+  <p>
+    Chaque module mesure une forme différente de cette suppression — dans le débat politique, dans l'influence marchande, dans le sondage démocratique, dans l'alimentation ultra-transformée. Chaque module retourne le même signal : <span style="color:#4aba80">VERT</span> / <span style="color:#e8943a">ORANGE</span> / <span style="color:#e05050">ROUGE</span>.
+  </p>
+  <p>
+    Le code est open source. Les concepts sont protégés. La coexistence est intentionnelle.
+  </p>
+</div>
+
+<!-- INPI BANDE -->
+<div class="inpi-bande">
+  <p class="inpi-label">Propriété industrielle — INPI France</p>
+  <div class="inpi-liste">
+    <span class="inpi-pill">LQC <span>n°5261611</span></span>
+    <span class="inpi-pill">protocole PSR <span>n°5261968</span></span>
+    <span class="inpi-pill">score décence attentionnelle <span>n°5261972</span></span>
+    <span class="inpi-pill">Sentinel-Influence <span>n°5268176</span></span>
+    <span class="inpi-pill">Indice palatalité cognitive <span>n°5268178</span></span>
+    <span class="inpi-pill">e-Soleaù Tome I <span>n°DSO2026019581</span></span>
+  </div>
+</div>
+
+<footer>
+  <p>Dr Michalakis Papaxanthos · Chirurgien ORL · Bordeaux · 2026</p>
+  <p>
+    <a href="https://github.com/mpapaxanthos/sentinel">GitHub</a>
+    &nbsp;·&nbsp;
+    <a href="mailto:mppx.orl@gmail.com">mppx.orl@gmail.com</a>
+  </p>
+  <p style="margin-top:0.6rem;">Licence MIT · Marques INPI déposées · Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
