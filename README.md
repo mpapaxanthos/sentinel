@@ -76,6 +76,7 @@ Là où le premier volet posait les fondements d'une cybernétique de l'intersti
 Le code source Python de ce dépôt est publié sous **licence MIT**.  
 Les frameworks conceptuels, métriques et terminologies sont protégés par les marques INPI listées ci-dessus.  
 La coexistence entre code open source et propriété industrielle est intentionnelle et constitutive du projet.
+La licence MIT ne confère aucun droit sur les marques, noms et textes du diptyque, qui restent la propriété exclusive de l'auteur.
 
 ---
 
