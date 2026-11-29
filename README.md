@@ -23,7 +23,7 @@ Les quatre modules partagent une philosophie commune — mesurer et restaurer l'
 
 ### Tome 1 — Le Cri de l'Intervalle
 **Fiction de sciences cognitives · À paraître**  
-Page de présentation : [lecrideLintervalle](https://mpapaxanthos.github.io/sentinel/lecrideLintervalle%5B1%5D.html)
+Page de présentation : [lecrideLintervalle](https://mpapaxanthos.github.io/sentinel/lecrideLintervalle.html)
 
 À l'intersection de la fiction atmosphérique et du manifeste neurobiologique, un roman qui déplace le paradigme de la résistance. À travers le parcours de Jean-Michel, chercheur en sciences cognitives muré dans le silence, et de Christiane, modélisatrice qui a consacré sa carrière à compresser les latences des flux réseau, le récit déploie les fondements d'une **cybernétique de l'interstice**.
 
