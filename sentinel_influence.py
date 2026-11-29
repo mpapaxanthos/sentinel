@@ -30,6 +30,11 @@
 # - Trademark "score de décence attentionnelle"  : Application No. 5261972 (2026-05-26)
 # ==============================================================================
 
+# AVERTISSEMENT : les références de la liste sanitaire ci-dessous sont des
+# catégories d'exemple destinées à illustrer la méthode. Les noms d'autorités
+# (ANSM, ANSES, DGCCRF) situent le cadre institutionnel ; aucune alerte, date
+# ou décision réelle n'est visée, ni aucune personne, compte ou marque.
+
 import time
 from typing import Dict, Any, List
 
@@ -55,22 +60,22 @@ class SentinelInfluenceEngine:
     def __init__(self):
         self.sanitary_blacklist = {
             "quinone_derivative": {
-                "source": "ANSM_2024_MARS",
+                "source": "ANSM_COSMETOVIGILANCE",
                 "risk": "CRITIQUE",
                 "delay": 8.0
             },
             "modafinil_off_label": {
-                "source": "ANSM_MISS_2023",
+                "source": "ANSM_PHARMACOVIGILANCE",
                 "risk": "CRITIQUE",
                 "delay": 8.0
             },
             "melatonin_overdose": {
-                "source": "ANSES_2022",
+                "source": "ANSES_COMPLEMENTS",
                 "risk": "ÉLEVÉ",
                 "delay": 6.0
             },
             "falsified_detox_tea": {
-                "source": "DGCCRF_2024",
+                "source": "DGCCRF_ALLEGATIONS",
                 "risk": "ÉLEVÉ",
                 "delay": 6.0
             },
