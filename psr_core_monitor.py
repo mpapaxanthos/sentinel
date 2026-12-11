@@ -173,6 +173,8 @@ class PSRCoreMonitorEngine:
         p['attentional_saturation'] = min(100.0, max(0.0, p['attentional_saturation']))
 
         # Déclenchement de l'interception active PSR si seuil critique franchi
+        # Interception à 50 : dans la moitié haute de la zone ORANGE, on prépare la
+        # friction avant d'atteindre le rouge (seuil heuristique, non validé).
         if p['manipulation_score'] > 50.0:
             return {
                 "action":           "PSR_INTERCEPT_ACTIVE",
