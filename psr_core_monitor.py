@@ -195,7 +195,9 @@ class PSRCoreMonitorEngine:
         """
         if name not in self.participants:
             return None
-
+        # Seuils heuristiques (hypothèses de conception, à calibrer sur données réelles) :
+        # VERT < 35 : gratifie (interstice préservé) ; ORANGE 35-70 : large zone qui prépare ;
+        # ROUGE >= 70 : alerte.
         score = self.participants[name]['manipulation_score']
         if score < 35.0:
             return "VERT (LQC Validé : Interstice préservé)"
