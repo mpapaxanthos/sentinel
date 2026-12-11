@@ -38,6 +38,7 @@
 import time
 from typing import Dict, Any, List
 
+RISK_ORDER = {"FAIBLE": 0,"MODÉRÉ": 1,"ÉLEVÉ": 2, "CRITIQUE": 3}
 
 class SentinelInfluenceEngine:
     """
@@ -109,8 +110,8 @@ class SentinelInfluenceEngine:
                 alerts.append(f"[{alert['source']}] Infraction détectée : {ingredient}")
                 if alert['delay'] > max_delay:
                     max_delay  = alert['delay']
-                risk_level = alert['risk']
-
+                if RISK_ORDER[alert['risk']]>RISK_ORDER[risk_level]:
+                risk_level = alert['risk']   
         # Détection des déclencheurs persuasifs — architecture de l'urgence artificielle
         persuasion_triggers = [
             "je ne vous mens jamais",
