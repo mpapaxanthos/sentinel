@@ -10,7 +10,7 @@
 
 ## Le projet
 
-Ce dépôt contient le code source open source des **quatre modules sentinelles** nés des deux romans du diptyque. Chaque module est un dispositif logiciel réel, construit à partir d'une certitude neurobiologique fondamentale :
+Ce dépôt contient le code source open source des **quatre modules sentinelles** nés des deux romans du diptyque. Chaque module est un prototype logiciel illustratif, construit à partir d'une hypothèse neurobiologique fondamentale :
 
 > **L'humain ne se structure que par le traitement de ses erreurs de prédiction.  
 > En supprimant la friction, le doute et le temps mort, l'optimisation algorithmique détruit le signal d'apprentissage cognitif.**
