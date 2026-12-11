@@ -103,7 +103,7 @@ class PSRCoreMonitorEngine:
 
     def _get_neuro_profile(self, age: int) -> Dict[str, Any]:
         """
-        Matrice d'interception du protocole PSR indexée sur les données de la science.
+        Matrice d'interception du protocole PSR inspirée de la littérature neuroscientifique (hypothèse non validée).
         Détermine le facteur de sévérité et la latence requise selon la tranche d'âge.
 
         :param age: Âge de l'utilisateur cible
